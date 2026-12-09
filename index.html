@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#171916" name="theme-color"/>
+<meta content="FormaDraft Studio — professional 2D drafting, Revit, 3D modeling and architectural visualization." name="description"/>
+<title>FormaDraft Studio | Architectural Drafting &amp; Visualization</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--bg:#171916;--panel:#20231f;--cream:#f2efe7;--muted:#a8aaa1;--line:#3b3e37;--copper:#c9875e;--white:#fff;--max:1200px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:80px}body{margin:0;background:var(--bg);color:var(--cream);font-family:'DM Sans',sans-serif;line-height:1.65}a{color:inherit;text-decoration:none}button{font:inherit}.wrap{width:min(var(--max),92%);margin:auto}
+header{position:sticky;top:0;z-index:50;background:rgba(23,25,22,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.nav{height:82px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:12px}.brand svg{width:45px;height:45px}.brandname{font-family:Manrope,sans-serif;font-size:1.08rem;font-weight:800;letter-spacing:1.5px}.brandname span{color:var(--copper)}.brandname small{display:block;font:600 .56rem 'DM Sans';letter-spacing:2.7px;color:var(--muted);margin-top:-4px}.links{display:flex;gap:27px;color:#c5c6be;font-size:.86rem}.links a:hover{color:var(--copper)}.navbtn{padding:10px 15px;border:1px solid var(--copper);color:var(--cream);font-size:.82rem}
+.hero{min-height:660px;display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:55px;padding:72px 0}.eyebrow{font-size:.7rem;letter-spacing:2.7px;text-transform:uppercase;color:var(--copper);font-weight:700}.hero h1{font:600 clamp(3.2rem,6vw,6rem)/1.02 Manrope,sans-serif;letter-spacing:-3px;margin:20px 0}.hero h1 em{font-family:Georgia,serif;color:var(--copper);font-weight:400}.hero p{max-width:540px;color:var(--muted);font-size:1.07rem}.actions{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0}.btn{border:1px solid var(--copper);padding:13px 18px;background:var(--copper);color:#171916;font-weight:700;font-size:.84rem;display:inline-flex;gap:12px;align-items:center;transition:.25s}.btn.ghost{background:transparent;color:var(--cream)}.btn:hover{transform:translateY(-3px);box-shadow:0 12px 25px #0004}.hero-stats{display:flex;gap:28px;margin-top:35px}.stat strong{display:block;font:700 1.25rem Manrope;color:var(--cream)}.stat span{font-size:.72rem;color:var(--muted)}
+section{padding:88px 0;border-top:1px solid var(--line)}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:38px}.sectionhead h2{font:600 clamp(2.1rem,4vw,3.7rem)/1.1 Manrope;margin:10px 0;letter-spacing:-1.5px}.sectionhead p{max-width:480px;color:var(--muted);margin:0}.services{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}.service{padding:26px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transition:.3s}.service:hover{background:var(--panel);transform:translateY(-4px)}.num{color:var(--copper);font-size:.72rem;letter-spacing:1.5px}.service h3{font:600 1.16rem Manrope;margin:25px 0 9px}.service p{font-size:.87rem;color:var(--muted);margin:0}
+.project-controls{display:flex;gap:8px;flex-wrap:wrap}.filter{border:1px solid var(--line);padding:8px 13px;color:var(--muted);background:transparent;cursor:pointer;font-size:.77rem}.filter.active,.filter:hover{background:var(--copper);color:#171916;border-color:var(--copper)}
+.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.project{background:var(--panel);border:1px solid var(--line);overflow:hidden;cursor:pointer;transition:.35s}.project:hover{transform:translateY(-6px);border-color:#927052}.project.hidden{display:none}.projectthumb{height:230px;position:relative;overflow:hidden;background:#30342e}.projectthumb svg{width:100%;height:100%;transition:transform .65s}.project:hover .projectthumb svg{transform:scale(1.08)}.projectthumb .badge{position:absolute;left:13px;top:13px;background:#171916dd;padding:6px 9px;font-size:.65rem;letter-spacing:1px;color:var(--copper)}.projectinfo{padding:20px}.projectinfo small{color:var(--copper);font-size:.68rem;letter-spacing:1.5px}.projectinfo h3{font:600 1.12rem Manrope;margin:8px 0}.projectinfo p{font-size:.82rem;color:var(--muted);margin:0}.view{margin-top:15px;font-size:.75rem;color:var(--cream);display:inline-block;border-bottom:1px solid var(--copper)}
+.video-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:20px}.video-box{background:#252923;border:1px solid var(--line);min-height:290px;position:relative;display:grid;place-items:center;overflow:hidden}.video-box video{width:100%;height:100%;object-fit:cover;position:absolute}.video-placeholder{position:relative;text-align:center;padding:25px;z-index:1}.play{width:58px;height:58px;border-radius:50%;border:1px solid var(--copper);display:grid;place-items:center;color:var(--copper);font-size:1.2rem;margin:0 auto 14px}.video-placeholder p{font-size:.8rem;color:var(--muted);max-width:330px}.video-note{font-size:.75rem;color:var(--muted);margin-top:12px}
+.about{display:grid;grid-template-columns:.75fr 1.25fr;gap:65px}.quote{font:2rem/1.3 Georgia,serif;color:var(--copper)}.about p{color:var(--muted)}.software{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}.software span{border:1px solid var(--line);padding:7px 12px;font-size:.75rem}
+.process{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.step{border-top:1px solid var(--copper);padding-top:18px}.step b{color:var(--copper);font-size:.7rem;letter-spacing:1.4px}.step h3{font:600 1.2rem Manrope}.step p{font-size:.86rem;color:var(--muted)}
+.contact{padding:45px;background:#252923;border:1px solid #555144;display:flex;justify-content:space-between;align-items:center;gap:30px}.contact h2{font:600 clamp(2rem,4vw,3.2rem) Manrope;margin:12px 0}.contact p{color:var(--muted);max-width:570px}.footer{padding:28px 0;display:flex;justify-content:space-between;gap:20px;color:var(--muted);font-size:.75rem}.footer b{color:var(--cream)}
+.modal{position:fixed;inset:0;background:#000c;z-index:100;display:none;place-items:center;padding:20px}.modal.open{display:grid}.modalbox{width:min(720px,100%);background:var(--panel);border:1px solid var(--copper);padding:28px;position:relative}.modalclose{position:absolute;right:15px;top:10px;background:none;border:0;color:var(--cream);font-size:1.7rem;cursor:pointer}.modalbox h2{font:600 1.7rem Manrope}.modalbox p{color:var(--muted)}.modalbox .modalvisual{height:240px;background:#333;overflow:hidden}.modalvisual svg{width:100%;height:100%}
+@media(max-width:900px){.hero{gap:30px}.services{grid-template-columns:repeat(2,1fr)}.projects{grid-template-columns:repeat(2,1fr)}.links{gap:15px}.about{gap:30px}}
+@media(max-width:650px){.nav{height:auto;min-height:75px;gap:10px}.links{max-width:200px;justify-content:flex-end;flex-wrap:wrap;gap:10px;font-size:.75rem}.navbtn{padding:7px 10px}.hero{grid-template-columns:1fr;padding:55px 0}.hero h1{letter-spacing:-1.5px}.hero-stats{gap:20px}.sectionhead{display:block}.sectionhead p{margin-top:13px}.section{padding:60px 0}.services,.projects{grid-template-columns:1fr}.projectthumb{height:250px}.video-grid{grid-template-columns:1fr}.about{grid-template-columns:1fr}.quote{font-size:1.7rem}.process{grid-template-columns:1fr}.contact{display:block;padding:30px 24px}.contact .btn{margin-top:18px}.footer{display:block}.footer span{display:block;margin-top:8px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
+
+/* FORMADRAFT PREMIUM ART-DIRECTION UPDATE */
+:root{--bg:#10120f;--panel:#191d18;--cream:#f5f1e8;--muted:#a9ada2;--line:#30362e;--copper:#d5a078;--max:1280px}
+body{background:radial-gradient(ellipse at 80% 0%,#292a211e,transparent 35%),var(--bg)}
+header{background:rgba(16,18,15,.82);border-bottom-color:#ffffff12}
+.brand svg{filter:drop-shadow(0 0 12px #d5a07828)}
+.links a{position:relative;padding:8px 0}.links a:after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--copper);transition:width .3s}.links a:hover:after{width:100%}
+.navbtn{border-radius:2px;transition:background .25s,color .25s}.navbtn:hover{background:var(--copper);color:#10120f}
+.hero{min-height:720px;position:relative}.hero:before{content:"D / R";position:absolute;left:-5%;top:12%;font:800 clamp(8rem,23vw,22rem)/1 Manrope;color:#ffffff04;letter-spacing:-.1em;pointer-events:none}.hero-copy{position:relative;z-index:2}.hero h1{font-size:clamp(3.8rem,7.5vw,7.2rem);letter-spacing:-.065em}.hero h1 em{font-style:italic}.hero p{font-size:1rem;line-height:1.9}.eyebrow{display:flex;align-items:center;gap:12px}.eyebrow:before{content:"";width:28px;height:1px;background:var(--copper)}
+.btn{border-radius:2px;letter-spacing:.02em}.btn.ghost{border-color:#ffffff36}.btn.ghost:hover{border-color:var(--copper);background:#d5a07812}
+section{border-top-color:#ffffff0c}.sectionhead h2{letter-spacing:-.055em}.services{border-color:#ffffff15}.service{border-color:#ffffff15;background:linear-gradient(145deg,#ffffff02,transparent)}.service:hover{background:linear-gradient(145deg,#d5a07812,#191d18);box-shadow:0 20px 45px #0002}.service h3{letter-spacing:-.025em}
+.project{border-radius:3px;background:#171a16;border-color:#ffffff14}.projectthumb{height:265px}.projectthumb:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,#11140fc9);pointer-events:none}.projectthumb .badge{z-index:2;border:1px solid #d5a07855;backdrop-filter:blur(10px)}.projectinfo{padding:23px}.projectinfo h3{letter-spacing:-.025em}.project:hover{box-shadow:0 25px 60px #0004}.view{letter-spacing:.04em}
+.video-box{border-radius:3px;background:radial-gradient(circle at center,#3a4035,#171a16);min-height:330px}.video-box:before{content:"FORMADRAFT / MOTION";position:absolute;top:18px;left:20px;color:#d5a078;letter-spacing:2px;font-size:.63rem}.play{transition:.3s;box-shadow:0 0 0 10px #d5a0780a}.video-box:hover .play{transform:scale(1.08);background:#d5a07812}
+.about{align-items:start}.quote{font-size:clamp(1.8rem,3vw,3rem);letter-spacing:-.04em}.software span{border-radius:2px;background:#ffffff03}.step{border-top-color:#d5a07866}.contact{border-radius:3px;background:linear-gradient(115deg,#252a22,#191d18);box-shadow:0 25px 65px #0003}.contact h2{letter-spacing:-.055em}.footer{border-top:1px solid #ffffff0d}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1)}.reveal.visible{opacity:1;transform:none}.project:nth-child(2){transition-delay:.08s}.project:nth-child(3){transition-delay:.16s}
+@media(max-width:650px){.hero{min-height:auto}.hero h1{font-size:clamp(3.1rem,13vw,5rem)}.projectthumb{height:230px}.hero:before{top:4%;left:-2%}}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+
+
+/* CAD + SketchUp source showcase */
+.source-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+.source-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:transform .25s,border-color .25s}
+.source-card:hover{transform:translateY(-5px);border-color:var(--copper)}
+.source-card img{width:100%;height:205px;object-fit:cover;display:block;background:#282b26}
+.source-body{padding:22px}.source-tag{font-size:.72rem;letter-spacing:1.5px;color:var(--copper);font-weight:800}
+.source-body h3{font:700 1.25rem Manrope,sans-serif;margin:8px 0}
+.source-body p{color:var(--muted);font-size:.92rem;margin:0 0 16px}
+.file-chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+.file-chip{border:1px solid var(--line);padding:5px 10px;border-radius:30px;font-size:.75rem;color:#ddd}
+.source-link{display:inline-block;border:1px solid var(--copper);border-radius:7px;padding:9px 13px;font-size:.85rem;font-weight:700;color:var(--cream)}
+.source-link:hover{background:var(--copper);color:#171916}
+.source-note{margin-top:20px;color:var(--muted);font-size:.84rem;border-left:2px solid var(--copper);padding:10px 15px}
+@media(max-width:850px){.source-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.source-grid{grid-template-columns:1fr}.source-card img{height:230px}}
+
+.projectthumb>img{width:100%;height:100%;display:block;object-fit:cover;position:absolute;inset:0}.projectthumb{position:relative;overflow:hidden}.projectthumb .badge{z-index:2}
+
+/* Client-friendly model-to-render storytelling */
+.compare-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:34px}
+.compare-card{background:#20231f;border:1px solid #41443d;overflow:hidden}
+.compare-head{padding:22px 22px 14px;display:flex;justify-content:space-between;gap:15px;align-items:flex-start}
+.compare-head h3{font:600 1.2rem Manrope;margin:4px 0}
+.compare-head p{font-size:.82rem;color:var(--muted);margin:0}
+.compare-label{font-size:.65rem;letter-spacing:1.6px;color:var(--copper);text-transform:uppercase}
+.compare-stage{position:relative;aspect-ratio:16/9;overflow:hidden;background:#333}
+.compare-stage img{display:block;width:100%;height:100%;object-fit:cover}
+.compare-stage .final-layer{position:absolute;inset:0;clip-path:inset(0 0 0 50%)}
+.compare-stage .divider-line{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#f3ead9;box-shadow:0 0 12px #0008;pointer-events:none}
+.compare-stage .divider-knob{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:42px;height:42px;border:1px solid #fff;background:#20231fe8;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:18px;pointer-events:none}
+.compare-stage .tag{position:absolute;top:12px;padding:6px 10px;background:#171916d9;color:#fff;font-size:.66rem;letter-spacing:1px;text-transform:uppercase}
+.compare-stage .tag.before{left:12px}.compare-stage .tag.after{right:12px}
+.compare-range{width:calc(100% - 40px);margin:12px 20px 18px;accent-color:var(--copper);cursor:ew-resize}
+.compare-note{padding:0 22px 20px;color:var(--muted);font-size:.8rem}
+.model-downloads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.model-download{border:1px solid var(--line);padding:18px;display:flex;align-items:center;justify-content:space-between;gap:18px;background:#1e211d}
+.model-download h3{font:600 1rem Manrope;margin:0 0 5px}.model-download p{margin:0;color:var(--muted);font-size:.76rem}
+.model-download a{border:1px solid var(--copper);padding:9px 12px;color:var(--copper);font-size:.75rem;white-space:nowrap}
+.permission-note{border-left:2px solid var(--copper);padding:12px 16px;background:#252923;color:#c6c6bc;font-size:.78rem;margin-top:18px}
+.latest-render-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+.latest-render-grid img{width:100%;height:260px;object-fit:cover;display:block}
+.latest-render-grid article{border:1px solid var(--line);background:#20231f}
+.latest-render-grid h3{font:600 1rem Manrope;margin:13px 15px 4px}
+.latest-render-grid p{font-size:.75rem;color:var(--muted);margin:0 15px 15px}
+@media(max-width:800px){.compare-grid{grid-template-columns:1fr}.latest-render-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.model-downloads{grid-template-columns:1fr}}
+@media(max-width:520px){.latest-render-grid{grid-template-columns:1fr}.compare-head{display:block}.model-download{align-items:flex-start;flex-direction:column}}
+
+
+.lot08-preview{background:#e7e5df!important;min-height:210px}
+.lot08-preview img{width:100%;height:100%;min-height:210px;object-fit:contain;background:#e7e5df;padding:4px;box-sizing:border-box}
+.lot08-sheet-tag{z-index:2;max-width:calc(100% - 24px)}
+img{max-width:100%}
+
+
+/* FORMA DRAFT — clean studio art direction */
+:root{--bg:#f7f7f5;--panel:#fff;--cream:#172033;--muted:#69717d;--line:#e4e7eb;--copper:#245da8;--white:#fff;--max:1320px}
+body{background:var(--bg);color:#172033;font-family:'DM Sans',Arial,sans-serif}
+header.fd-header{background:rgba(255,255,255,.96);border-bottom:1px solid #e6e8eb;backdrop-filter:blur(12px)}
+.fd-brand{color:#172033}.fd-brand .brandname{font-size:1.15rem;letter-spacing:-.4px}.fd-brand .brandname span{color:#245da8}.fd-brand .brandname small{color:#6b7480;letter-spacing:1.5px;font-size:.52rem}
+.fd-links{color:#303b4b;align-items:center}.fd-links a:hover{color:#245da8}.fd-links .navbtn{background:#172033;color:white;border-color:#172033;padding:12px 18px}
+.fd-hero{min-height:650px;padding:65px 0 76px;grid-template-columns:.84fr 1.16fr;gap:54px}
+.fd-hero-copy .eyebrow{color:#245da8;letter-spacing:2px}
+.fd-hero h1{font-size:clamp(3.4rem,6.2vw,6.2rem);font-weight:700;letter-spacing:-4px;color:#172033;margin:22px 0 24px}
+.fd-hero h1 span{color:#245da8}
+.fd-hero p{font-size:1.03rem;color:#596473;max-width:480px;line-height:1.8}
+.fd-hero .btn{background:#172033;border-color:#172033;color:#fff;border-radius:2px;padding:14px 20px}
+.fd-hero .btn.ghost{background:transparent;color:#172033;border-color:#c8ced6}
+.fd-services-line{display:flex;align-items:center;flex-wrap:wrap;gap:11px;margin-top:34px;color:#536071;font-size:.72rem;font-weight:600;letter-spacing:.3px}
+.fd-services-line i{width:3px;height:3px;border-radius:50%;background:#245da8}
+.fd-hero-visual{min-width:0}
+.fd-main-image{display:block;position:relative;height:430px;background:#e7e9ec;overflow:hidden}
+.fd-main-image img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .65s}
+.fd-main-image:hover img{transform:scale(1.025)}
+.fd-image-caption{position:absolute;left:20px;bottom:20px;background:rgba(255,255,255,.94);padding:13px 17px;display:grid;gap:4px;min-width:210px}
+.fd-image-caption span{font-size:.58rem;letter-spacing:1.7px;color:#245da8;font-weight:700}
+.fd-image-caption b{font-size:.86rem;color:#172033;font-weight:600}
+.fd-image-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.fd-image-strip img{width:100%;height:94px;object-fit:cover;background:#e6e8eb}
+section{border-top:1px solid #e3e6e9}
+.eyebrow,.num,.projectinfo small,.lot08-mark,.lot08-kicker{color:#245da8}
+.sectionhead h2{color:#172033}.sectionhead p,.service p,.projectinfo p,.about p,.step p{color:#66717e}
+.services{border-color:#e2e6ea}.service{border-color:#e2e6ea}.service:hover{background:#fff}
+.project{background:#fff;border-color:#e2e6ea}.project:hover{border-color:#245da8}
+.projectthumb{background:#eceff2}.projectthumb .badge{background:#fff;color:#245da8}
+.filter{border-color:#d8dde3;color:#596473}.filter.active,.filter:hover{background:#172033;color:#fff;border-color:#172033}
+.video-box{background:#edf0f3;border-color:#dce1e6}.video-placeholder strong{color:#172033}
+.about .quote{color:#245da8}.software span{border-color:#dce1e6}
+.step{border-color:#245da8}.step b{color:#245da8}
+.contact{background:#172033;border-color:#172033}.contact p{color:#c3cad4}
+.footer{color:#69717d}.footer b{color:#172033}
+.lot08-intro{background:#fff;border-color:#e1e5e9}.lot08-intro p,.lot08-card-copy p{color:#687382}
+.lot08-card{background:#fff;border-color:#e2e6ea}.lot08-card:hover{border-color:#245da8}
+.lot08-sheet-tag{background:#172033;color:#fff}.lot08-link{color:#245da8;border-color:#b7c8df}
+.source-card{background:#fff;border-color:#e2e6ea}.source-body p{color:#66717e}.source-tag{color:#245da8}
+@media(max-width:900px){.fd-hero{gap:30px}.fd-main-image{height:350px}}
+@media(max-width:650px){.fd-hero{grid-template-columns:1fr;padding:45px 0 55px;gap:28px}.fd-hero h1{font-size:clamp(3.2rem,14vw,5rem);letter-spacing:-2.5px}.fd-main-image{height:300px}.fd-image-strip img{height:75px}.fd-services-line{gap:8px}.fd-brand .brandname small{display:none}.fd-links{max-width:none;gap:9px}.fd-links a{font-size:.72rem}.fd-links .navbtn{padding:7px 9px}}
+
+</style>
+<style>
+.lot08-section{padding:105px 0;background:linear-gradient(180deg,#1b1e19,#151713);border-top:1px solid #34382f;border-bottom:1px solid #34382f}
+.lot08-section .sectionhead{align-items:end}
+.lot08-section .sectionhead h2 em{color:#d5a078;font-style:normal}
+.lot08-intro{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:26px 30px;margin:35px 0 28px;background:#222720;border:1px solid #3a4035}
+.lot08-mark{font-size:.65rem;letter-spacing:3px;color:#d5a078}
+.lot08-intro h3{margin:12px 0 8px;font-size:1.3rem}
+.lot08-intro p,.lot08-card-copy p{color:#a9ada2;font-size:.88rem;line-height:1.7}
+.lot08-stats{display:flex;gap:25px;flex-shrink:0}
+.lot08-stats div{display:grid;gap:5px}.lot08-stats b{font-size:1.25rem;color:#e8dfd1}.lot08-stats span{font-size:.65rem;color:#9a9f94;text-transform:uppercase;letter-spacing:1px}
+.lot08-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.lot08-card{background:#20231e;border:1px solid #34382f;overflow:hidden;transition:transform .35s,border-color .35s}
+.lot08-card:hover{transform:translateY(-5px);border-color:#9b7758}
+.lot08-preview{display:block;position:relative;background:#fff;overflow:hidden;aspect-ratio:1.42}
+.lot08-preview img{width:100%;height:100%;object-fit:contain;display:block;transition:transform .6s}
+.lot08-card:hover .lot08-preview img{transform:scale(1.035)}
+.lot08-sheet-tag{position:absolute;left:12px;top:12px;background:#171a16e8;color:#d5a078;padding:7px 10px;font-size:.65rem;letter-spacing:1.3px}
+.lot08-card-copy{padding:20px 20px 23px}
+.lot08-kicker{font-size:.6rem;letter-spacing:1.4px;color:#c18c65}
+.lot08-card-copy h3{font-size:1.12rem;line-height:1.35;margin:9px 0}
+.lot08-link{display:inline-block;margin-top:9px;color:#e2b18a;font-size:.8rem;text-decoration:none;border-bottom:1px solid #76563e;padding-bottom:4px}
+.lot08-note{font-size:.72rem;color:#858b80;margin-top:22px;line-height:1.7}
+@media(max-width:850px){.lot08-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lot08-intro{align-items:flex-start;flex-direction:column}}
+@media(max-width:560px){.lot08-grid{grid-template-columns:1fr}.lot08-stats{gap:18px}.lot08-intro{padding:22px}}
+</style>
+<style id="fd-image-tools">
+.fd-image-viewer{position:fixed;inset:0;z-index:9999;background:rgba(12,17,24,.94);display:none;flex-direction:column;color:#fff}
+.fd-image-viewer.active{display:flex}.fd-viewer-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;background:#111821}
+.fd-viewer-tools{display:flex;gap:8px;flex-wrap:wrap}.fd-viewer-tools button,.fd-viewer-tools label{border:1px solid #566273;background:#202b39;color:#fff;padding:9px 13px;cursor:pointer;font:500 13px Arial;border-radius:3px}
+.fd-viewer-tools button:hover,.fd-viewer-tools label:hover{background:#2b4058}.fd-viewer-close{font-size:23px!important;padding:5px 13px!important}
+.fd-viewer-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:18px;position:relative}
+.fd-viewer-stage img{max-width:100%;max-height:100%;object-fit:contain;transform-origin:center;transition:transform .12s;user-select:none}
+.fd-viewer-bottom{padding:12px 20px;text-align:center;font-size:12px;color:#c5ced9;background:#111821}
+.fd-viewer-file{display:none}.fd-viewer-nav{position:absolute;top:50%;transform:translateY(-50%);font-size:28px!important;padding:12px 16px!important}.fd-viewer-prev{left:12px}.fd-viewer-next{right:12px}
+.fd-zoom-label{min-width:54px;text-align:center;align-self:center;font:12px Arial;color:#dbe4ef}
+@media(max-width:600px){.fd-viewer-top{align-items:flex-start;flex-direction:column}.fd-viewer-tools button,.fd-viewer-tools label{padding:8px 10px}.fd-viewer-stage{padding:8px}.fd-viewer-nav{font-size:21px!important}}
+</style>
+</head>
+<body>
+<header class="fd-header"><div class="wrap nav">
+<a aria-label="FormaDraft Studio home" class="brand fd-brand" href="#home">
+<svg aria-label="FormaDraft building mark" role="img" viewbox="0 0 64 64">
+<path d="M5 55V26L24 10V55M24 55V20L42 5V55M42 55V31L58 20V55" fill="none" stroke="currentColor" stroke-width="2.5"></path>
+<path d="M1 58H62" stroke="currentColor" stroke-width="2.5"></path>
+</svg>
+<span class="brandname">FormaDraft <span>Studio</span><small>ARCHITECTURE · DRAFTING · VISUALIZATION</small></span></a>
+<nav class="links fd-links">
+<a href="#home">Home</a><a href="#studio">Studio</a><a href="#services">Services</a><a href="#portfolio">Projects</a><a href="#lot08">LOT 08</a><a class="navbtn" href="#contact">Get a Quote ↗</a>
+</nav></div></header>
+<main>
+<section class="wrap hero fd-hero" id="home">
+<div class="fd-hero-copy">
+<div class="eyebrow">Architectural drafting · 3D visualization</div>
+<h1>Design.<br/><span>Detail.</span><br/>Deliver.</h1>
+<p>Professional 2D drawings, Revit modeling and realistic architectural visualizations—crafted with accuracy and a clear design approach.</p>
+<div class="actions"><a class="btn" href="#portfolio">View selected work ↗</a><a class="btn ghost" href="#contact">Discuss a project</a></div>
+<div class="fd-services-line"><span>2D CAD</span><i></i><span>Revit &amp; BIM</span><i></i><span>3D Modeling</span><i></i><span>Rendering</span></div>
+</div>
+<div class="fd-hero-visual">
+<a aria-label="Explore architectural project portfolio" class="fd-main-image" href="#portfolio">
+<img alt="Architectural project visualization from FormaDraft Studio portfolio" fetchpriority="high" src="assets/user-uploaded-project-visuals/user-visual-04.jpg"/>
+<span class="fd-image-caption"><span>SELECTED PROJECT</span><b>Architecture · Visualization</b></span>
+</a>
+<div class="fd-image-strip">
+<img alt="Interior visualization project" loading="lazy" src="assets/user-uploaded-project-visuals/user-visual-02.jpg"/>
+<img alt="Living and dining interior render" loading="lazy" src="assets/user-uploaded-project-visuals/user-visual-03.jpg"/>
+<img alt="Interior design render" loading="lazy" src="assets/projects/project-interior.jpg"/>
+</div>
+</div>
+</section>
+<section id="services"><div class="wrap"><div class="sectionhead"><div><div class="eyebrow">Capabilities</div><h2>One studio.<br/>Multiple disciplines.</h2></div><p>Careful technical work and visual storytelling, aligned to your project scope and deliverables.</p></div><div class="services">
+<article class="service"><span class="num">01 / DOCUMENT</span><h3>2D CAD Drafting</h3><p>Floor plans, elevations, sections, working drawings, detailing and drawing coordination.</p></article>
+<article class="service"><span class="num">02 / MODEL</span><h3>Revit &amp; BIM</h3><p>Architectural modeling, documentation views, schedules and model-based coordination.</p></article>
+<article class="service"><span class="num">03 / VISUALIZE</span><h3>3D Modeling &amp; Render</h3><p>Exterior/interior models, materials, lighting, camera views and presentation renders.</p></article>
+<article class="service"><span class="num">04 / DESIGN</span><h3>Interior Support</h3><p>Space planning, furniture layouts, ceiling concepts and interior visualization.</p></article>
+</div></div></section>
+<section id="portfolio"><div class="wrap"><div class="sectionhead"><div><div class="eyebrow">Selected portfolio</div><h2>Work that moves<br/>from plan to place.</h2></div><div class="project-controls"><button class="filter active" data-filter="all">All projects</button><button class="filter" data-filter="cad">2D CAD</button><button class="filter" data-filter="3d">3D / Render</button><button class="filter" data-filter="interior">Interior</button></div></div>
+<div class="projects">
+<article class="project" data-category="cad" data-detail="A coordinated residential plan concept including space planning, dimensions and drawing hierarchy. Replace this sample with your actual project notes, area, scope and deliverables." data-title="Residential Drawing Set"><div class="projectthumb"><span class="badge">2D CAD</span><img alt="Actual 2D CAD drawing sheet with floor plans and technical details" loading="eager" src="assets/lot08/lot08-sheet-4.jpg"/></div><div class="projectinfo"><small>RESIDENTIAL · DRAWING</small><h3>Residential Drawing Set</h3><p>Plans, dimensions and technical documentation.</p><span class="view">View project details ↗</span></div></article>
+<article class="project" data-category="3d" data-detail="An illustrative 3D massing and exterior visualization case. Add your model process, software, material palette and final render images." data-title="Architectural Massing"><div class="projectthumb"><span class="badge">3D MODEL</span><img alt="Modern exterior architectural visualization" loading="eager" src="assets/projects/project-exterior.png"/></div><div class="projectinfo"><small>EXTERIOR · VISUALIZATION</small><h3>Architectural Massing</h3><p>Form development and 3D presentation.</p><span class="view">View project details ↗</span></div></article>
+<article class="project" data-category="interior" data-detail="An illustrative interior elevation/finish study. Add the actual room, design intent, material selections, furniture and render gallery." data-title="Interior Finish Study"><div class="projectthumb"><span class="badge">INTERIOR</span><img alt="Interior design visualization" loading="eager" src="assets/projects/project-interior.jpg"/></div><div class="projectinfo"><small>INTERIOR · MATERIALS</small><h3>Interior Finish Study</h3><p>Elevation, material palette and visual detail.</p><span class="view">View project details ↗</span></div></article>
+</div><p class="video-note">Note: These are sample visual placeholders for layout demonstration. Replace them with your own verified projects before publishing.</p></div></section>
+<section class="lot08-section" id="lot08">
+<div class="wrap">
+<div class="sectionhead">
+<div><div class="eyebrow">Featured project · Drawing set</div>
+<h2>LOT 08<br/><em>Architectural details.</em></h2></div>
+<p>A selected technical drawing package presented sheet-by-sheet. Preview the drawings or open the original PDF for full-size detail.</p>
+</div>
+<div class="lot08-intro">
+<div><span class="lot08-mark">LOT / 08</span><h3>Interior elevations &amp; building sections</h3>
+<p>Drawing-led portfolio presentation with original source sheets preserved in the project folder.</p></div>
+<div class="lot08-stats"><div><b>07</b><span>Featured sheets</span></div><div><b>PDF</b><span>Original files</span></div><div><b>CAD</b><span>Documentation</span></div></div>
+</div>
+<div class="lot08-grid">
+<article class="lot08-card">
+<a class="lot08-preview" href="assets/lot08/lot08-sheet-2.jpg" rel="noopener" target="_blank">
+<img alt="LOT 08 architectural drawing sheet A-4.1" loading="eager" src="assets/lot08/lot08-sheet-2.jpg"/>
+<span class="lot08-sheet-tag">LOT 08 · A-4.1</span>
+</a>
+<div class="lot08-card-copy">
+<span class="lot08-kicker">ARCHITECTURAL DOCUMENTATION</span>
+<h3>Great Room, Family Room &amp; Foyer Elevations</h3>
+<p>Interior architectural elevations</p>
+<a class="lot08-link" href="assets/lot08/lot08-sheet-2.jpg" rel="noopener" target="_blank">View image preview ↗</a>
+</div>
+</article>
+<article class="lot08-card">
+<a class="lot08-preview" href="assets/lot08/lot08-sheet-3.jpg" rel="noopener" target="_blank">
+<img alt="LOT 08 architectural drawing sheet A-4.2" loading="eager" src="assets/lot08/lot08-sheet-3.jpg"/>
+<span class="lot08-sheet-tag">LOT 08 · A-4.2</span>
+</a>
+<div class="lot08-card-copy">
+<span class="lot08-kicker">ARCHITECTURAL DOCUMENTATION</span>
+<h3>Kitchen, Gallery &amp; Master Suite Details</h3>
+<p>Interior elevations and millwork</p>
+<a class="lot08-link" href="assets/lot08/lot08-sheet-3.jpg" rel="noopener" target="_blank">View image preview ↗</a>
+</div>
+</article>
+<article class="lot08-card">
+<a class="lot08-preview" href="assets/lot08/lot08-sheet-4.jpg" rel="noopener" target="_blank">
+<img alt="LOT 08 architectural drawing sheet A-4.3" loading="eager" src="assets/lot08/lot08-sheet-4.jpg"/>
+<span class="lot08-sheet-tag">LOT 08 · A-4.3</span>
+</a>
+<div class="lot08-card-copy">
+<span class="lot08-kicker">ARCHITECTURAL DOCUMENTATION</span>
+<h3>Master Bedroom, Bath &amp; Closet Elevations</h3>
+<p>Suite detailing and cabinetry</p>
+<a class="lot08-link" href="assets/lot08/lot08-sheet-4.jpg" rel="noopener" target="_blank">View image preview ↗</a>
+</div>
+</article>
+<article class="lot08-card">
+<a class="lot08-preview" href="assets/lot08/lot08-bath-1-concept.jpg" rel="noopener" target="_blank">
+<img alt="Natural daylight bathroom concept render · Bath 1" decoding="async" src="assets/lot08/lot08-bath-1-concept.jpg"/>
+<span class="lot08-sheet-tag">CONCEPT VISUAL · LOT 08 · A-4.4</span>
+</a>
+<div class="lot08-card-copy">
+<span class="lot08-kicker">ARCHITECTURAL DOCUMENTATION</span>
+<h3>Bath 1 Elevations &amp; Shower Details</h3>
+<p>Bathroom concept visualization; original A-4.4 elevations remain available in the 2D PDF.</p>
+<a class="lot08-link" href="assets/lot08/lot08-bath-1-concept.jpg" rel="noopener" target="_blank">View image preview ↗</a> <a class="lot08-link" href="assets/lot08/lot08-bath-1-concept.jpg" rel="noopener" target="_blank">View image preview ↗</a>
+</div>
+</article>
+<article class="lot08-card">
+<a class="lot08-preview" href="assets/lot08/lot08-bath-2-concept.jpg" rel="noopener" target="_blank">
+<img alt="Warm natural bathroom concept render · Bath 2" decoding="async" src="assets/lot08/lot08-bath-2-concept.jpg"/>
+<span class="lot08-sheet-tag">CONCEPT VISUAL · LOT 08 · A-4.5</span>
+</a>
+<div class="lot08-card-copy">
+<span class="lot08-kicker">ARCHITECTURAL DOCUMENTATION</span>
+<h3>Bath 2 Elevations</h3>
+<p>Bathroom concept visualization; original A-4.5 elevations remain available in the 2D PDF.</p>
+<a class="lot08-link" href="assets/lot08/lot08-bath-2-concept.jpg" rel="noopener" target="_blank">View image preview ↗</a> <a class="lot08-link" href="assets/lot08/lot08-bath-2-concept.jpg" rel="noopener" target="_blank">View image preview ↗</a>
+</div>
+</article>
+<article class="lot08-card">
+<a class="lot08-preview" href="assets/lot08/lot08-sheet-7.jpg" rel="noopener" target="_blank">
+<img alt="LOT 08 architectural drawing sheet A-4.6" loading="eager" src="assets/lot08/lot08-sheet-7.jpg"/>
+<span class="lot08-sheet-tag">LOT 08 · A-4.6</span>
+</a>
+<div class="lot08-card-copy">
+<span class="lot08-kicker">ARCHITECTURAL DOCUMENTATION</span>
+<h3>Suite 3, Bath 3 &amp; Built-in Cabinetry</h3>
+<p>Suite elevations and dressing cabinet</p>
+<a class="lot08-link" href="assets/lot08/lot08-sheet-7.jpg" rel="noopener" target="_blank">View image preview ↗</a>
+</div>
+</article>
+<article class="lot08-card">
+<a class="lot08-preview" href="assets/lot08/lot08-sheet-8.jpg" rel="noopener" target="_blank">
+<img alt="LOT 08 architectural drawing sheet A-6.1" loading="eager" src="assets/lot08/lot08-sheet-8.jpg"/>
+<span class="lot08-sheet-tag">LOT 08 · A-6.1</span>
+</a>
+<div class="lot08-card-copy">
+<span class="lot08-kicker">ARCHITECTURAL DOCUMENTATION</span>
+<h3>Building Sections</h3>
+<p>Roof framing, insulation and building sections</p>
+<a class="lot08-link" href="assets/lot08/lot08-sheet-8.jpg" rel="noopener" target="_blank">View image preview ↗</a>
+</div>
+</article>
+</div>
+<p class="lot08-note">Portfolio note: sheets are shown as supplied. This website gallery does not imply authorship, construction approval, or verification of the drawing contents.</p>
+</div>
+</section>
+<section id="motion"><div class="wrap"><div class="sectionhead"><div><div class="eyebrow">Motion &amp; walkthroughs</div><h2>See the design<br/>come to life.</h2></div><p>Show project walkthroughs, animation renders, fly-throughs and before/after design sequences.</p></div><div class="video-grid"><div><div class="video-box" id="mainVideo"><div class="video-placeholder"><div class="play">▶</div><strong>Project animation / walkthrough</strong><p>Insert your MP4 or WebM render video here. Keep the video file alongside this website.</p></div></div><p class="video-note">Recommended: MP4 (H.264), 1920×1080 or 1080×1920 for vertical reels.</p></div><div><div class="video-box"><div class="video-placeholder"><div class="play">↗</div><strong>Motion project gallery</strong><p>Use this section for multiple short clips: exterior fly-through, interior walkthrough, model rotation or construction sequence.</p></div></div><p class="video-note">To add a video: replace this placeholder with a video element and your file path.</p></div></div></div></section>
+<section id="studio"><div class="wrap about"><div><div class="eyebrow">About the studio</div><p class="quote">“Technical clarity.<br/>Visual confidence.”</p></div><div><h2>FormaDraft Studio</h2><p>A design and documentation portfolio brand focused on architectural drafting, model development and visual communication. The studio brings structure to drawings and depth to design presentations.</p><p>Personal profile, years of experience, project locations and client industries can be added here once confirmed.</p><div class="software"><span>AutoCAD</span><span>Revit</span><span>SketchUp</span><span>3ds Max</span><span>V-Ray</span><span>D5 Render</span><span>Interior Design</span></div></div></div></section>
+<section id="software-showcase">
+<div class="wrap">
+<div class="sectionhead">
+<div><div class="eyebrow">Our Design Software</div><h2>Professional tools.<br/><em>Connected workflow.</em></h2></div>
+<p>Our drafting, BIM, 3D modeling and architectural visualization workflow uses the following software tools.</p>
+</div>
+<div class="source-grid software-grid">
+<article class="source-card"><div class="source-body"><div class="source-tag">2D DRAFTING</div><h3>AutoCAD</h3><p>Floor plans · Elevations · Sections · Dimensions · Construction drawings</p><div class="file-chips"><span class="file-chip">DWG</span><span class="file-chip">2D CAD</span><span class="file-chip">Documentation</span></div></div></article>
+<article class="source-card"><div class="source-body"><div class="source-tag">BIM · ARCHITECTURAL DESIGN</div><h3>Revit</h3><p>Building information modeling · Coordinated views · BIM documentation</p><div class="file-chips"><span class="file-chip">BIM</span><span class="file-chip">Model</span><span class="file-chip">Schedules</span></div></div></article>
+<article class="source-card"><div class="source-body"><div class="source-tag">3D MODELING</div><h3>SketchUp</h3><p>Architectural massing · Interior modeling · Façade studies · 3D model development</p><div class="file-chips"><span class="file-chip">SKP</span><span class="file-chip">3D Model</span><span class="file-chip">Design</span></div><p><a class="source-link" href="https://www.sketchup.com/" rel="noopener" target="_blank">Official website ↗</a></p></div></article>
+<article class="source-card"><div class="source-body"><div class="source-tag">ADVANCED 3D MODELING</div><h3>3ds Max</h3><p>Detailed 3D scenes · Modeling · Camera setup · Visualization preparation</p><div class="file-chips"><span class="file-chip">3D Scene</span><span class="file-chip">Modeling</span></div></div></article>
+<article class="source-card"><div class="source-body"><div class="source-tag">REAL-TIME VISUALIZATION</div><h3>Lumion</h3><p>Architectural rendering · Landscape context · Lighting · Presentation visuals</p><div class="file-chips"><span class="file-chip">Render</span><span class="file-chip">Animation</span></div></div></article>
+<article class="source-card"><div class="source-body"><div class="source-tag">REAL-TIME PRESENTATION</div><h3>Twinmotion</h3><p>Real-time architectural visualization · Walkthroughs · Environment and scene presentation</p><div class="file-chips"><span class="file-chip">Real-time</span><span class="file-chip">Walkthrough</span></div></div></article>
+<article class="source-card"><div class="source-body"><div class="source-tag">REAL-TIME RENDERING</div><h3>D5 Render</h3><p>Photorealistic architectural images · Materials · Lighting · Animation output</p><div class="file-chips"><span class="file-chip">Render</span><span class="file-chip">Animation</span></div></div></article>
+<article class="source-card"><div class="source-body"><div class="source-tag">RENDER ENGINE</div><h3>V-Ray</h3><p>High-quality rendering · Material and lighting refinement · Final visualization</p><div class="file-chips"><span class="file-chip">Rendering</span><span class="file-chip">Materials</span></div></div></article>
+</div>
+</div>
+</section>
+<section><div class="wrap"><div class="sectionhead"><div><div class="eyebrow">How we work</div><h2>A straightforward<br/>project journey.</h2></div><p>Clear inputs, regular reviews and organized delivery help keep the project moving.</p></div><div class="process"><div class="step"><b>01 / BRIEF</b><h3>Understand</h3><p>Requirements, references, dimensions and source files.</p></div><div class="step"><b>02 / DEVELOP</b><h3>Create &amp; review</h3><p>Drafting, modeling or visualization with feedback checkpoints.</p></div><div class="step"><b>03 / DELIVER</b><h3>Finalize</h3><p>Agreed files, views and output formats for your workflow.</p></div></div></div></section>
+<section id="contact"><div class="wrap contact"><div><div class="eyebrow">Start a conversation</div><h2>Have a project to develop?</h2><p>Share your project brief, drawings or reference images. We’ll discuss the scope and suitable deliverables.</p></div><a class="btn" href="mailto:YOUR-EMAIL@example.com?subject=Draftrivo%20Studio%20Project%20Inquiry">Send project inquiry ↗</a></div></section>
+</main>
+
+\n
+
+<section class="section" id="all-renders"><div class="wrap"><div class="eyebrow">VISUALIZATION GALLERY</div><h2 class="section-title">Architectural <span class="accent">3D Renders</span></h2><p class="section-intro">Render images are grouped separately from 2D drawing documentation.</p><div class="source-grid"><article class="source-card render-card"><img alt="Exterior architectural 3D render" loading="eager" src="assets/projects/project-exterior.png"/><div class="source-body"><div class="source-tag">3D RENDER · VISUALIZATION</div><h3>Exterior Render</h3><p>Architectural visualization and material/light presentation.</p></div></article><article class="source-card render-card"><img alt="Night architectural 3D render" loading="eager" src="assets/projects/project-night.png"/><div class="source-body"><div class="source-tag">3D RENDER · VISUALIZATION</div><h3>Night Render</h3><p>Architectural visualization and material/light presentation.</p></div></article><article class="source-card render-card"><img alt="Interior architectural 3D render" loading="eager" src="assets/projects/project-interior.jpg"/><div class="source-body"><div class="source-tag">3D RENDER · VISUALIZATION</div><h3>Interior Render</h3><p>Architectural visualization and material/light presentation.</p></div></article><article class="source-card render-card"><img alt="Residential architectural 3D render" loading="eager" src="assets/projects/project-residential.jpg"/><div class="source-body"><div class="source-tag">3D RENDER · VISUALIZATION</div><h3>Residential Render</h3><p>Architectural visualization and material/light presentation.</p></div></article></div></div></section>
+
+<section class="section" id="expanded-render-gallery"><div class="wrap"><div class="eyebrow">MORE VISUAL WORK</div><h2 class="section-title">Expanded <span class="accent">Render Gallery</span></h2><p class="section-intro">Additional render images uploaded for the FORMADRAFT Studio portfolio. Open the gallery to browse more of the visual work.</p><div class="source-grid"><article class="source-card visual-card"><img alt="Architectural Render 01" loading="eager" src="assets/portfolio-renders/render-01.jpg"/><div class="source-body"><div class="source-tag">3D RENDER · USER PROJECT IMAGE</div><h3>Architectural Render 01</h3><p>Uploaded architectural visualization / rendered view.</p></div></article><article class="source-card visual-card"><img alt="Architectural Render 02" loading="eager" src="assets/portfolio-renders/render-02.jpg"/><div class="source-body"><div class="source-tag">3D RENDER · USER PROJECT IMAGE</div><h3>Architectural Render 02</h3><p>Uploaded architectural visualization / rendered view.</p></div></article><article class="source-card visual-card"><img alt="Architectural Render 03" loading="eager" src="assets/portfolio-renders/render-03.jpg"/><div class="source-body"><div class="source-tag">3D RENDER · USER PROJECT IMAGE</div><h3>Architectural Render 03</h3><p>Uploaded architectural visualization / rendered view.</p></div></article><article class="source-card visual-card"><img alt="Architectural Render 04" loading="eager" src="assets/portfolio-renders/render-04.jpg"/><div class="source-body"><div class="source-tag">3D RENDER · USER PROJECT IMAGE</div><h3>Architectural Render 04</h3><p>Uploaded architectural visualization / rendered view.</p></div></article><article class="source-card visual-card"><img alt="Architectural Render 05" loading="eager" src="assets/portfolio-renders/render-05.jpg"/><div class="source-body"><div class="source-tag">3D RENDER · USER PROJECT IMAGE</div><h3>Architectural Render 05</h3><p>Uploaded architectural visualization / rendered view.</p></div></article><article class="source-card visual-card"><img alt="Architectural Render 06" loading="eager" src="assets/portfolio-renders/render-06.jpg"/><div class="source-body"><div class="source-tag">3D RENDER · USER PROJECT IMAGE</div><h3>Architectural Render 06</h3><p>Uploaded architectural visualization / rendered view.</p></div></article><article class="source-card visual-card"><img alt="Architectural Render 07" loading="eager" src="assets/portfolio-renders/render-07.jpg"/><div class="source-body"><div class="source-tag">3D RENDER · USER PROJECT IMAGE</div><h3>Architectural Render 07</h3><p>Uploaded architectural visualization / rendered view.</p></div></article><article class="source-card visual-card"><img alt="Architectural Render 08" loading="eager" src="assets/portfolio-renders/render-08.jpg"/><div class="source-body"><div class="source-tag">3D RENDER · USER PROJECT IMAGE</div><h3>Architectural Render 08</h3><p>Uploaded architectural visualization / rendered view.</p></div></article><article class="source-card visual-card"><img alt="Architectural Render 09" loading="eager" src="assets/portfolio-renders/render-09.jpg"/><div class="source-body"><div class="source-tag">3D RENDER · USER PROJECT IMAGE</div><h3>Architectural Render 09</h3><p>Uploaded architectural visualization / rendered view.</p></div></article><article class="source-card visual-card"><img alt="Architectural Render 10" loading="eager" src="assets/portfolio-renders/render-10.jpg"/><div class="source-body"><div class="source-tag">3D RENDER · USER PROJECT IMAGE</div><h3>Architectural Render 10</h3><p>Uploaded architectural visualization / rendered view.</p></div></article><article class="source-card visual-card"><img alt="Architectural Render 11" loading="eager" src="assets/portfolio-renders/render-11.jpg"/><div class="source-body"><div class="source-tag">3D RENDER · USER PROJECT IMAGE</div><h3>Architectural Render 11</h3><p>Uploaded architectural visualization / rendered view.</p></div></article><article class="source-card visual-card"><img alt="Architectural Render 12" loading="eager" src="assets/portfolio-renders/render-12.jpg"/><div class="source-body"><div class="source-tag">3D RENDER · USER PROJECT IMAGE</div><h3>Architectural Render 12</h3><p>Uploaded architectural visualization / rendered view.</p></div></article><article class="source-card visual-card"><img alt="Architectural Render 13" loading="eager" src="assets/portfolio-renders/render-13.jpg"/><div class="source-body"><div class="source-tag">3D RENDER · USER PROJECT IMAGE</div><h3>Architectural Render 13</h3><p>Uploaded architectural visualization / rendered view.</p></div></article><article class="source-card visual-card"><img alt="Architectural Render 14" loading="eager" src="assets/portfolio-renders/render-14.jpg"/><div class="source-body"><div class="source-tag">3D RENDER · USER PROJECT IMAGE</div><h3>Architectural Render 14</h3><p>Uploaded architectural visualization / rendered view.</p></div></article><article class="source-card visual-card"><img alt="Architectural Render 15" loading="eager" src="assets/portfolio-renders/render-15.jpg"/><div class="source-body"><div class="source-tag">3D RENDER · USER PROJECT IMAGE</div><h3>Architectural Render 15</h3><p>Uploaded architectural visualization / rendered view.</p></div></article></div></div></section>
+<section class="section" id="expanded-model-gallery"><div class="wrap"><div class="eyebrow">MODELING PROCESS</div><h2 class="section-title">3D <span class="accent">Model Previews</span></h2><p class="section-intro">Modeling screenshots and design-development views are shown separately from final render images.</p><div class="source-grid"><article class="source-card visual-card"><img alt="3D Model Preview 01" loading="eager" src="assets/model-previews/model-preview-01.jpg"/><div class="source-body"><div class="source-tag">3D MODEL · WORK IN PROGRESS</div><h3>3D Model Preview 01</h3><p>Uploaded model viewport or design development screenshot.</p></div></article><article class="source-card visual-card"><img alt="3D Model Preview 02" loading="eager" src="assets/model-previews/model-preview-02.jpg"/><div class="source-body"><div class="source-tag">3D MODEL · WORK IN PROGRESS</div><h3>3D Model Preview 02</h3><p>Uploaded model viewport or design development screenshot.</p></div></article><article class="source-card visual-card"><img alt="3D Model Preview 03" loading="eager" src="assets/model-previews/model-preview-03.jpg"/><div class="source-body"><div class="source-tag">3D MODEL · WORK IN PROGRESS</div><h3>3D Model Preview 03</h3><p>Uploaded model viewport or design development screenshot.</p></div></article><article class="source-card visual-card"><img alt="3D Model Preview 04" loading="eager" src="assets/model-previews/model-preview-04.jpg"/><div class="source-body"><div class="source-tag">3D MODEL · WORK IN PROGRESS</div><h3>3D Model Preview 04</h3><p>Uploaded model viewport or design development screenshot.</p></div></article><article class="source-card visual-card"><img alt="3D Model Preview 05" loading="eager" src="assets/model-previews/model-preview-05.jpg"/><div class="source-body"><div class="source-tag">3D MODEL · WORK IN PROGRESS</div><h3>3D Model Preview 05</h3><p>Uploaded model viewport or design development screenshot.</p></div></article><article class="source-card visual-card"><img alt="3D Model Preview 06" loading="eager" src="assets/model-previews/model-preview-06.jpg"/><div class="source-body"><div class="source-tag">3D MODEL · WORK IN PROGRESS</div><h3>3D Model Preview 06</h3><p>Uploaded model viewport or design development screenshot.</p></div></article></div></div></section>
+<section class="section" id="user-uploaded-visuals"><div class="wrap"><div class="eyebrow">YOUR UPLOADED WORK</div><h2 class="section-title">Actual Project <span class="accent">Images</span></h2><p class="section-intro">These are the images you just uploaded, placed directly into the website gallery.</p><div class="source-grid"><article class="source-card visual-card"><img alt="Kitchen 3D Visualization" loading="eager" src="assets/user-uploaded-project-visuals/user-visual-01.jpg"/><div class="source-body"><div class="source-tag">UPLOADED PROJECT VISUAL · Interior · Kitchen</div><h3>Kitchen 3D Visualization</h3><p>Actual image supplied for the FORMADRAFT Studio portfolio.</p></div></article><article class="source-card visual-card"><img alt="Interior Living Room Render" loading="eager" src="assets/user-uploaded-project-visuals/user-visual-02.jpg"/><div class="source-body"><div class="source-tag">UPLOADED PROJECT VISUAL · Interior · Living</div><h3>Interior Living Room Render</h3><p>Actual image supplied for the FORMADRAFT Studio portfolio.</p></div></article><article class="source-card visual-card"><img alt="Living Room Design Render" loading="eager" src="assets/user-uploaded-project-visuals/user-visual-03.jpg"/><div class="source-body"><div class="source-tag">UPLOADED PROJECT VISUAL · Interior · Living</div><h3>Living Room Design Render</h3><p>Actual image supplied for the FORMADRAFT Studio portfolio.</p></div></article><article class="source-card visual-card"><img alt="Dining and Lounge Visualization" loading="eager" src="assets/user-uploaded-project-visuals/user-visual-04.jpg"/><div class="source-body"><div class="source-tag">UPLOADED PROJECT VISUAL · Interior · Dining</div><h3>Dining and Lounge Visualization</h3><p>Actual image supplied for the FORMADRAFT Studio portfolio.</p></div></article><article class="source-card visual-card"><img alt="Modern Exterior 3D Render" loading="eager" src="assets/user-uploaded-project-visuals/user-visual-05.jpg"/><div class="source-body"><div class="source-tag">UPLOADED PROJECT VISUAL · Exterior · 3D</div><h3>Modern Exterior 3D Render</h3><p>Actual image supplied for the FORMADRAFT Studio portfolio.</p></div></article><article class="source-card visual-card"><img alt="Bedroom Interior Render" loading="eager" src="assets/user-uploaded-project-visuals/user-visual-06.jpg"/><div class="source-body"><div class="source-tag">UPLOADED PROJECT VISUAL · Interior · Bedroom</div><h3>Bedroom Interior Render</h3><p>Actual image supplied for the FORMADRAFT Studio portfolio.</p></div></article><article class="source-card visual-card"><img alt="Furniture and Material Detail" loading="eager" src="assets/user-uploaded-project-visuals/user-visual-07.jpg"/><div class="source-body"><div class="source-tag">UPLOADED PROJECT VISUAL · Interior · Detail</div><h3>Furniture and Material Detail</h3><p>Actual image supplied for the FORMADRAFT Studio portfolio.</p></div></article></div></div></section>
+<section class="section" id="model-to-render"><div class="wrap">
+<div class="eyebrow">DESIGN PROCESS · BEFORE / AFTER</div>
+<h2 class="section-title">From 3D Model to <span class="accent">Natural Render</span></h2>
+<p class="section-intro">Clients can compare the original SketchUp design view with the finished visualization. Drag the slider to reveal the model or the final render—same design, clearer materials, daylight and realistic atmosphere.</p>
+<div class="compare-grid">
+<article class="compare-card">
+<div class="compare-head"><div><div class="compare-label">Interior · Living + Dining</div><h3>Model → Final Interior</h3><p>Layout, furniture and feature wall translated into a natural material render.</p></div></div>
+<div class="compare-stage" data-compare="">
+<img alt="Original SketchUp interior model viewport" loading="eager" src="assets/model-previews/latest-sketchup-interior.jpg"/>
+<div class="final-layer"><img alt="Final natural light living dining interior render" loading="eager" src="assets/portfolio-renders/latest/latest-interior-natural.png"/></div>
+<span class="tag before">3D Model</span><span class="tag after">Final Render</span><span class="divider-line"></span><span class="divider-knob">↔</span>
+</div>
+<input aria-label="Compare interior 3D model and final render" class="compare-range" max="100" min="0" type="range" value="50"/>
+<p class="compare-note">Model stage: geometry, proportions and design intent. Render stage: realistic textures, soft daylight and balanced exposure.</p>
+</article>
+<article class="compare-card">
+<div class="compare-head"><div><div class="compare-label">Exterior · Modern Residence</div><h3>Model → Final Exterior</h3><p>Building massing, courtyard and landscape shown before and after visualization.</p></div></div>
+<div class="compare-stage" data-compare="">
+<img alt="Original SketchUp exterior model viewport" loading="eager" src="assets/model-previews/latest-sketchup-exterior.jpg"/>
+<div class="final-layer"><img alt="Final natural daylight modern house exterior render" loading="eager" src="assets/portfolio-renders/latest/latest-exterior-daylight.png"/></div>
+<span class="tag before">3D Model</span><span class="tag after">Final Render</span><span class="divider-line"></span><span class="divider-knob">↔</span>
+</div>
+<input aria-label="Compare exterior 3D model and final render" class="compare-range" max="100" min="0" type="range" value="50"/>
+<p class="compare-note">Natural daylight, realistic landscape and restrained contrast—avoiding over-bright or artificial lighting.</p>
+</article>
+</div>
+<div class="permission-note">Project files and client work are shared only with the project owner's approval. Use these comparison visuals to understand the design process; editable source files are supplied separately when authorized.</div>
+</div></section>
+<section class="section" id="latest-natural-renders"><div class="wrap">
+<div class="eyebrow">LATEST VISUALS</div><h2 class="section-title">Natural Light <span class="accent">Render Collection</span></h2>
+<p class="section-intro">Latest interior and exterior views added from your supplied reference set, with realistic daylight, balanced exposure and material detail.</p>
+<div class="latest-render-grid">
+<article><img alt="Natural daylight interior render" loading="eager" src="assets/portfolio-renders/latest/latest-interior-natural.png"/><h3>Living &amp; Dining</h3><p>Soft window daylight · realistic material tones</p></article>
+<article><img alt="Photorealistic modern exterior render" loading="eager" src="assets/portfolio-renders/latest/latest-exterior-natural.png"/><h3>Modern Residence</h3><p>Natural sky · balanced shadows</p></article>
+<article><img alt="Daylight exterior render" loading="eager" src="assets/portfolio-renders/latest/latest-exterior-daylight.png"/><h3>Courtyard Exterior</h3><p>Daylight visualization · landscape detail</p></article>
+<article><img alt="Warm evening exterior render" loading="eager" src="assets/portfolio-renders/latest/latest-exterior-warm-evening.png"/><h3>Warm Evening</h3><p>Subtle warm ambience · controlled highlights</p></article>
+<article><img alt="Natural interior render alternate view" loading="eager" src="assets/portfolio-renders/latest/latest-living-dining-natural.png"/><h3>Interior Detail</h3><p>Furniture and feature-wall finish</p></article>
+</div>
+</div></section>
+
+<footer class="wrap footer"><span><b>FORMADRAFT STUDIO</b> · Drafting &amp; Visualization</span><span>CAD · BIM · 3D · Interior</span><span>© <span id="year"></span></span></footer>
+<div aria-labelledby="modalTitle" aria-modal="true" class="modal" id="projectModal" role="dialog"><div class="modalbox"><button aria-label="Close project details" class="modalclose" id="modalClose">×</button><div class="eyebrow">Project detail</div><h2 id="modalTitle">Project title</h2><div class="modalvisual" id="modalVisual"></div><p id="modalText"></p><p class="video-note">Add project-specific images, drawing sheets, video walkthrough and full specifications to expand this case study.</p></div></div>
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+const filters=document.querySelectorAll('.filter'), projects=document.querySelectorAll('.project');
+filters.forEach(btn=>btn.addEventListener('click',()=>{filters.forEach(b=>b.classList.remove('active'));btn.classList.add('active');const f=btn.dataset.filter;projects.forEach(p=>p.classList.toggle('hidden',f!=='all'&&p.dataset.category!==f));}));
+const modal=document.getElementById('projectModal');projects.forEach(p=>p.addEventListener('click',()=>{document.getElementById('modalTitle').textContent=p.dataset.title;document.getElementById('modalText').textContent=p.dataset.detail;document.getElementById('modalVisual').innerHTML=p.querySelector('svg').outerHTML;modal.classList.add('open');}));document.getElementById('modalClose').addEventListener('click',()=>modal.classList.remove('open'));modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('open')});
+
+// Subtle reveal-on-scroll motion, respecting reduced-motion preferences.
+if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+ const revealTargets=document.querySelectorAll('section .wrap, .sectionhead, .service, .project, .step, .contact');
+ revealTargets.forEach(el=>el.classList.add('reveal'));
+ const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');revealObserver.unobserve(entry.target)}}),{threshold:.12});
+ revealTargets.forEach(el=>revealObserver.observe(el));
+}
+
+</script>
+<script>
+document.querySelectorAll('.compare-card').forEach(card=>{
+ const range=card.querySelector('.compare-range'), stage=card.querySelector('[data-compare]'), layer=stage.querySelector('.final-layer'), line=stage.querySelector('.divider-line'), knob=stage.querySelector('.divider-knob');
+ const update=()=>{const v=range.value;layer.style.clipPath=`inset(0 0 0 ${v}%)`;line.style.left=v+'%';knob.style.left=v+'%';};
+ range.addEventListener('input',update);update();
+});
+</script>
+<div aria-label="Image viewer" class="fd-image-viewer" id="fdImageViewer" role="dialog">
+<div class="fd-viewer-top">
+<strong id="fdViewerTitle">Project image</strong>
+<div class="fd-viewer-tools">
+<button id="fdZoomOut" title="Zoom out" type="button">−</button><span class="fd-zoom-label" id="fdZoomLabel">100%</span><button id="fdZoomIn" title="Zoom in" type="button">+</button><button id="fdZoomReset" type="button">Reset</button>
+<label for="fdReplacePhoto" title="Choose a replacement image">Change photo</label><input accept="image/*" class="fd-viewer-file" id="fdReplacePhoto" type="file"/>
+<button aria-label="Close" class="fd-viewer-close" id="fdViewerClose" type="button">×</button>
+</div>
+</div>
+<div class="fd-viewer-stage"><button aria-label="Previous image" class="fd-viewer-nav fd-viewer-prev" id="fdViewerPrev">‹</button><img alt="Selected project image" id="fdViewerImage"/><button aria-label="Next image" class="fd-viewer-nav fd-viewer-next" id="fdViewerNext">›</button></div>
+<div class="fd-viewer-bottom">Mouse wheel / trackpad to zoom · Use Change photo to preview your own image · Replacements are saved in this browser</div>
+</div>
+<script id="fd-image-tools-js">
+(()=>{
+ const viewer=document.getElementById('fdImageViewer'), big=document.getElementById('fdViewerImage'), title=document.getElementById('fdViewerTitle'), label=document.getElementById('fdZoomLabel'), input=document.getElementById('fdReplacePhoto');
+ const allImages=[...document.querySelectorAll('.fd-hero-visual img,.projectthumb img,.projectthumb svg,.lot08-card img,.compare-card img,.video-box img')].filter(el=>el.tagName==='IMG');
+ let current=0,scale=1,sourceImage=null,sourceKey='';
+ const storageKey=img=>'FormaDraftPhoto:'+img.getAttribute('src');
+ allImages.forEach(img=>{try{const saved=localStorage.getItem(storageKey(img));if(saved)img.src=saved}catch(e){} img.style.cursor='zoom-in';img.addEventListener('click',()=>openImage(img));});
+ function applyZoom(){big.style.transform=`scale(${scale})`;label.textContent=Math.round(scale*100)+'%';}
+ function openImage(img){sourceImage=img;sourceKey=storageKey(img);current=allImages.indexOf(img);big.src=img.currentSrc||img.src;title.textContent=img.alt||'Portfolio image';scale=1;applyZoom();viewer.classList.add('active');document.body.style.overflow='hidden';}
+ function close(){viewer.classList.remove('active');document.body.style.overflow='';}
+ function navigate(dir){if(!allImages.length)return;current=(current+dir+allImages.length)%allImages.length;openImage(allImages[current]);}
+ document.getElementById('fdZoomIn').onclick=()=>{scale=Math.min(5,scale+.25);applyZoom()};
+ document.getElementById('fdZoomOut').onclick=()=>{scale=Math.max(.25,scale-.25);applyZoom()};
+ document.getElementById('fdZoomReset').onclick=()=>{scale=1;applyZoom()};
+ document.getElementById('fdViewerClose').onclick=close;document.getElementById('fdViewerPrev').onclick=()=>navigate(-1);document.getElementById('fdViewerNext').onclick=()=>navigate(1);
+ viewer.addEventListener('click',e=>{if(e.target===viewer)close()});
+ viewer.querySelector('.fd-viewer-stage').addEventListener('wheel',e=>{e.preventDefault();scale=Math.max(.25,Math.min(5,scale+(e.deltaY<0?.15:-.15)));applyZoom()},{passive:false});
+ input.addEventListener('change',e=>{const file=e.target.files&&e.target.files[0];if(!file||!file.type.startsWith('image/'))return;const reader=new FileReader();reader.onload=()=>{big.src=reader.result;if(sourceImage){sourceImage.src=reader.result;try{localStorage.setItem(sourceKey,reader.result)}catch(err){alert('Image too large to save in browser storage. Please replace the image file inside the website assets folder instead.')}}};reader.readAsDataURL(file);input.value='';});
+ document.addEventListener('keydown',e=>{if(!viewer.classList.contains('active'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')navigate(-1);if(e.key==='ArrowRight')navigate(1);if(e.key==='+'){scale=Math.min(5,scale+.25);applyZoom()}if(e.key==='-'){scale=Math.max(.25,scale-.25);applyZoom()}});
+})();
+</script>
+</body>
+</html>
